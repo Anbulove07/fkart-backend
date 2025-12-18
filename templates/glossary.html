@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ingredient Glossary</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h2>Ingredient Glossary</h2>
+
+<table border="1" width="60%">
+  <thead>
+    <tr>
+      <th>Ingredient</th>
+      <th>Quantity</th>
+    </tr>
+  </thead>
+  <tbody id="glossary-body"></tbody>
+</table>
+
+<br>
+<button onclick="window.print()">Print Glossary</button>
+
+<script>
+async function loadGlossary() {
+  const res = await fetch("/cart/glossary", {
+    headers: { "Authorization": localStorage.getItem("token") }
+  });
+
+  const data = await res.json();
+  const tbody = document.getElementById("glossary-body");
+
+  Object.entries(data).forEach(([key, value]) => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${key}</td>
+        <td>${value}</td>
+      </tr>
+    `;
+  });
+}
+
+loadGlossary();
+</script>
+
+</body>
+</html>

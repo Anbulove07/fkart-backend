@@ -1,0 +1,190 @@
+/* ========== GLOBAL ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f1f3f6;
+}
+
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  background: #2874f0;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  font-weight: 500;
+}
+
+.navbar button {
+  margin-left: auto;
+  background: #ff6161;
+  border: none;
+  color: white;
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ========== LOGIN PAGE ========== */
+.login-container {
+  max-width: 380px;
+  margin: 100px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-container button {
+  width: 100%;
+  background: #2874f0;
+  border: none;
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ========== GRID / CARDS ========== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 6px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.price {
+  color: #388e3c;
+  font-weight: bold;
+}
+
+/* ========== QUANTITY BOX ========== */
+.qty-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.qty-box button {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+/* ========== BUTTONS ========== */
+.primary {
+  background: #ff9f00;
+  border: none;
+  padding: 8px 15px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.secondary {
+  background: #2874f0;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.danger {
+  background: #ff6161;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ========== TABLES ========== */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #f5f5f5;
+}
+
+/* ========== ADMIN FORMS ========== */
+.admin-form {
+  width: 90%;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.admin-form input,
+.admin-form select {
+  padding: 8px;
+  margin: 5px;
+}
+
+
+.cart-badge {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-left: 5px;
+}

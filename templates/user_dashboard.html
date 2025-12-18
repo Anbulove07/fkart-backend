@@ -1,0 +1,32 @@
+{% include "layout.html" %}
+
+<h2 class="page-title">Food Menu</h2>
+
+<input id="search" placeholder="Search food..." onkeyup="applyFilter()">
+
+<select id="categoryFilter" onchange="applyFilter()">
+  <option value="">All</option>
+  <option value="breakfast">Breakfast</option>
+  <option value="lunch">Lunch</option>
+  <option value="dinner">Dinner</option>
+</select>
+
+
+<div class="bulk-box">
+  <label>
+    <input type="checkbox" id="bulkToggle" onchange="toggleBulk()">
+    Bulk Order
+  </label>
+
+  <select id="bulkQty" disabled>
+    <option value="10">10</option>
+    <option value="50">50</option>
+    <option value="100">100</option>
+    <option value="200">200</option>
+  </select>
+</div>
+
+
+<div id="food-grid" class="grid"></div>
+
+<script src="/static/js/user.js"></script>

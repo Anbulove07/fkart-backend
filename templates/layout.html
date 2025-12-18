@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Management System</title>
+
+  <!-- ✅ CSS MUST BE HERE -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+  <a href="/dashboard">Home</a>
+  <a href="/cart">
+  Cart
+  <span id="cart-count" class="cart-badge">0</span>
+</a>
+
+
+  <span id="admin-links" style="display:none">
+    <a href="/admin">Foods</a>
+    <a href="/admin/users-ui">Users</a>
+  </span>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- ================= ROLE HANDLING ================= -->
+<script src="/static/js/auth.js"></script>
+
+<script>
+(async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return;
+
+  const res = await fetch("/me", { headers: { Authorization: token } });
+  if (!res.ok) return;
+
+  const user = await res.json();
+
+  if (user.role === "admin") {
+    document.getElementById("admin-links").style.display = "inline";
+    document.getElementById("cart-link").style.display = "none";
+    document.getElementById("cart-count").style.display = "none";
+  }
+
+
+})();
+</script>
+
+</body>
+</html>

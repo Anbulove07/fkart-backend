@@ -1,0 +1,28 @@
+{% include "layout.html" %}
+
+<h2>User Management</h2>
+
+<div class="admin-form">
+  <input id="email" placeholder="Email">
+  <input id="password" placeholder="Password">
+  <select id="role">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select>
+  <input id="expiry" type="date">
+  <button onclick="addUser()" class="primary">Add User</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Expiry</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="user-table"></tbody>
+</table>
+
+<script src="/static/js/admin_users.js"></script>

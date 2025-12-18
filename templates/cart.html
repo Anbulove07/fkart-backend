@@ -1,0 +1,14 @@
+{% include "layout.html" %}
+
+<h2>Your Cart</h2>
+<button onclick="clearCart()" class="danger">Reset Cart</button>
+
+<table id="cart-table"></table>
+
+<div style="margin:20px">
+  <a href="/bill" class="primary">Generate Bill</a>
+  <button onclick="window.print()" class="primary">Print</button>
+  <button onclick="window.history.back()" class="primary">Back</button>
+</div>
+
+<script src="/static/js/cart.js"></script>

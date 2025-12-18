@@ -1,0 +1,81 @@
+{% include "layout.html" %}
+
+<h2 style="padding:20px">Admin – Food Management</h2>
+
+<div id="admin-food-ui">
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard – Food Management</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Admin Dashboard</h2>
+
+  <!-- FOOD FORM -->
+  <div class="card">
+    <h3>Add / Update Food</h3>
+
+    <input type="hidden" id="foodId">
+
+    <div class="row">
+      <input id="name" placeholder="Food Name">
+      <input id="price" type="number" placeholder="Price">
+      <select id="category">
+        <option value="">Select Category</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="beverage">Beverage</option>
+      </select>
+    </div>
+
+    <h4>Ingredients</h4>
+
+    <table class="ingredient-table">
+      <thead>
+        <tr>
+          <th>Ingredient</th>
+          <th>Quantity</th>
+          <th>Unit</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="ingredient-table"></tbody>
+    </table>
+
+    <button class="secondary" onclick="addIngredientRow()">+ Add Ingredient</button>
+
+    <br><br>
+    <button class="primary" onclick="saveFood()">Save Food</button>
+    <button class="danger" onclick="clearForm()">Clear</button>
+  </div>
+
+  <!-- FOOD LIST -->
+  <div class="card">
+    <h3>Food List</h3>
+
+    <table class="food-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="food-list"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
+</div>
+

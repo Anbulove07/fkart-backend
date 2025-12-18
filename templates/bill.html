@@ -1,0 +1,35 @@
+{% include "layout.html" %}
+
+<h2>Bill & Glossary</h2>
+
+<table>
+  <tr>
+    <th>Ingredient</th>
+    <th>Total</th>
+  </tr>
+  <tbody id="glossary"></tbody>
+</table>
+
+<div style="margin:20px">
+  <button onclick="window.print()" class="primary">Print</button>
+  <button onclick="window.history.back()" class="secondary">Back</button>
+</div>
+
+<script>
+fetch("/api/bill", {
+  headers: { Authorization: localStorage.getItem("token") }
+})
+.then(r => r.json())
+.then(data => {
+  const tbody = document.getElementById("glossary");
+Object.entries(data).forEach(([k, v]) => {
+  tbody.innerHTML += `
+    <tr>
+      <td>${k}</td>
+      <td>${v.value} ${v.unit}</td>
+    </tr>
+  `;
+});
+
+});
+</script>
